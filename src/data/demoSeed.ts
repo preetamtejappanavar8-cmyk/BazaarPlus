@@ -11,8 +11,8 @@ import type {
   UserProfile,
 } from '../types/portal';
 
-export const HERO_BANNER_IMAGE = '/src/assets/images/hero_local_marketplace_1796140966475.jpg';
-export const OFFER_BANNER_IMAGE = '/src/assets/images/offer_festive_banner_1796140968594.jpg';
+export const HERO_BANNER_IMAGE = './src/assets/images/hero_local_marketplace_1796140966475.jpg';
+export const OFFER_BANNER_IMAGE = './src/assets/images/offer_festive_banner_1796140968594.jpg';
 
 const BASE_TIME = '2026-11-01T09:00:00.000Z';
 
@@ -176,7 +176,7 @@ export const DEMO_BUSINESSES: Business[] = [
     website: 'https://malgudiroast.in',
     openingTime: '07:00',
     closingTime: '22:30',
-    coverUrl: '/src/assets/images/biz_spice_kitchen_1796140967499.jpg',
+    coverUrl: './src/assets/images/biz_spice_kitchen_1796140967499.jpg',
     lat: 12.9719,
     lng: 77.6412,
     status: 'approved',
@@ -203,7 +203,7 @@ export const DEMO_BUSINESSES: Business[] = [
     website: 'https://deccanloom.in',
     openingTime: '10:30',
     closingTime: '20:30',
-    coverUrl: '/src/assets/images/biz_handloom_boutique_1796140967225.jpg',
+    coverUrl: './src/assets/images/biz_handloom_boutique_1796140967225.jpg',
     lat: 18.5104,
     lng: 73.8295,
     status: 'approved',
@@ -229,7 +229,7 @@ export const DEMO_BUSINESSES: Business[] = [
     email: 'support@nanditech.in',
     openingTime: '10:00',
     closingTime: '20:00',
-    coverUrl: '/src/assets/images/biz_tech_studio_1796140967621.jpg',
+    coverUrl: './src/assets/images/biz_tech_studio_1796140967621.jpg',
     lat: 12.9352,
     lng: 77.6245,
     status: 'approved',
@@ -255,7 +255,7 @@ export const DEMO_BUSINESSES: Business[] = [
     email: 'bookings@vedikabotanics.in',
     openingTime: '09:30',
     closingTime: '21:00',
-    coverUrl: '/src/assets/images/biz_ayurveda_salon_1796140967155.jpg',
+    coverUrl: './src/assets/images/biz_ayurveda_salon_1796140967155.jpg',
     lat: 19.0607,
     lng: 72.8266,
     status: 'approved',
@@ -624,7 +624,7 @@ export const DEMO_ADS: Advertisement[] = [
     headline: 'Fresh Chikmagalur Roast — Now Shipping Across Bengaluru',
     copy: 'Order stone-ground tiffin boxes or 500g single-estate coffee bags directly from our Indiranagar roastery.',
     placement: 'homepage_spotlight',
-    imageUrl: '/src/assets/images/biz_spice_kitchen_1796140967499.jpg',
+    imageUrl: './src/assets/images/biz_spice_kitchen_1796140967499.jpg',
     status: 'active',
     impressions: 1420,
     clicks: 184,
@@ -637,7 +637,7 @@ export const DEMO_ADS: Advertisement[] = [
     headline: 'Artisan Winter Weaves — 42 Weaver Families Direct',
     copy: 'Explore handspun khadi shirts and kasuti sarees with complimentary tailoring measurements in Pune.',
     placement: 'discovery_banner',
-    imageUrl: '/src/assets/images/biz_handloom_boutique_1796140967225.jpg',
+    imageUrl: './src/assets/images/biz_handloom_boutique_1796140967225.jpg',
     status: 'active',
     impressions: 980,
     clicks: 132,
@@ -650,7 +650,7 @@ export const DEMO_ADS: Advertisement[] = [
     headline: '90-Minute Laptop Thermal Service & SSD Upgrades',
     copy: 'Keep your engineering workstation cool and fast with transparent ₹ parts pricing in Koramangala.',
     placement: 'category_featured',
-    imageUrl: '/src/assets/images/biz_tech_studio_1796140967621.jpg',
+    imageUrl: './src/assets/images/biz_tech_studio_1796140967621.jpg',
     status: 'active',
     impressions: 1150,
     clicks: 165,
@@ -663,7 +663,7 @@ export const DEMO_ADS: Advertisement[] = [
     headline: 'Pure Botanical Hair & Scalp Rituals in Bandra',
     copy: 'Book your weekday Shiroabhyanga session and take home cold-pressed herbal elixirs.',
     placement: 'homepage_spotlight',
-    imageUrl: '/src/assets/images/biz_ayurveda_salon_1796140967155.jpg',
+    imageUrl: './src/assets/images/biz_ayurveda_salon_1796140967155.jpg',
     status: 'active',
     impressions: 860,
     clicks: 94,

@@ -1,10 +1,11 @@
-import { initializeApp } from 'firebase/app';
+import { initializeApp, type FirebaseApp } from 'firebase/app';
 import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
   signOut,
   onAuthStateChanged,
+  type Auth,
   type User as FirebaseUser,
 } from 'firebase/auth';
 import {
@@ -21,6 +22,7 @@ import {
   where,
   serverTimestamp,
   Timestamp,
+  type Firestore,
 } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 import {
@@ -39,9 +41,22 @@ import {
   type UserRole,
 } from '../types/portal';
 
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-export const auth = getAuth(app);
+let app: FirebaseApp | null = null;
+let firestoreInstance: Firestore | null = null;
+let authInstance: Auth | null = null;
+
+try {
+  if (firebaseConfig?.apiKey && firebaseConfig?.projectId) {
+    app = initializeApp(firebaseConfig);
+    firestoreInstance = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    authInstance = getAuth(app);
+  }
+} catch (err) {
+  console.warn('Firebase initialization skipped; falling back to local demo workspace:', err);
+}
+
+export const db = firestoreInstance as Firestore;
+export const auth = authInstance as Auth;
 const googleProvider = new GoogleAuthProvider();
 
 export const BOOTSTRAPPED_ADMIN_EMAIL = 'preetamtejappanavar4@gmail.com';
@@ -99,6 +114,7 @@ export function handleFirestoreError(
 }
 
 export async function testFirestoreConnection(): Promise<boolean> {
+  if (!db) return false;
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
     return true;
@@ -123,16 +139,24 @@ function clip(value: string | undefined, max: number): string | undefined {
 }
 
 export function subscribeToAuth(callback: (user: FirebaseUser | null) => void) {
+  if (!auth) {
+    callback(null);
+    return () => {};
+  }
   return onAuthStateChanged(auth, callback);
 }
 
 export async function signInWithGooglePopup(preferredRole: UserRole = 'customer'): Promise<UserProfile> {
+  if (!auth || !db) {
+    throw new Error('Firebase Authentication is not configured for this host. Use Demo Mode below.');
+  }
   const credential = await signInWithPopup(auth, googleProvider);
   const fbUser = credential.user;
   return ensureUserProfile(fbUser, preferredRole);
 }
 
 export async function signOutFirebase(): Promise<void> {
+  if (!auth) return;
   await signOut(auth);
 }
 

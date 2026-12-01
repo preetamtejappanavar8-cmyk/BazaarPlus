@@ -35,7 +35,10 @@ export function AiAssistantPanel({
 
   useEffect(() => {
     fetch('/api/ai/status')
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error('Unavailable');
+        return r.json();
+      })
       .then((d) => setConfigured(Boolean(d.configured)))
       .catch(() => setConfigured(false));
   }, []);
