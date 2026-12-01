@@ -1,0 +1,6 @@
+{
+  "name": "BazaarPulse — Local Business Promotion & Market Analytics Portal",
+  "description": "Discover local businesses, explore products and exclusive offers, manage storefronts, and analyze real-time market engagement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
