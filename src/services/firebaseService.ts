@@ -10,6 +10,7 @@ import {
 } from 'firebase/auth';
 import {
   getFirestore,
+  initializeFirestore,
   doc,
   getDoc,
   getDocFromServer,
@@ -48,7 +49,15 @@ let authInstance: Auth | null = null;
 try {
   if (firebaseConfig?.apiKey && firebaseConfig?.projectId) {
     app = initializeApp(firebaseConfig);
-    firestoreInstance = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    try {
+      firestoreInstance = initializeFirestore(
+        app,
+        { experimentalForceLongPolling: true },
+        firebaseConfig.firestoreDatabaseId
+      );
+    } catch {
+      firestoreInstance = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    }
     authInstance = getAuth(app);
   }
 } catch (err) {
